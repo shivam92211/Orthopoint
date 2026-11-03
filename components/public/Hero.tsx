@@ -165,47 +165,53 @@ export default function Hero() {
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4">
+            <div className="grid grid-cols-2 gap-4">
               <Button
                 size="lg"
-                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold shadow-lg group"
+                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold shadow-lg group w-full"
                 asChild
               >
                 <Link href="/catalog">
-                  <span className="inline-flex items-center justify-center gap-3">
+                  <span className="inline-flex items-center justify-between gap-3 w-full">
                     <span>Browse Catalogue</span>
-                    <ArrowRight className="h-5 w-5 transform group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="h-5 w-5 shrink-0 transform group-hover:translate-x-1 transition-transform" />
                   </span>
                 </Link>
               </Button>
               <Button
                 size="lg"
-                variant="outline"
-                className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
+                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold shadow-lg group w-full"
                 asChild
               >
                 <a href="https://wa.me/918108419746?text=Hi,%20I%20would%20like%20to%20request%20a%20quote%20for%20orthopaedic%20instruments." target="_blank" rel="noopener noreferrer">
-                  Request Quote
+                  <span className="inline-flex items-center justify-between gap-3 w-full">
+                    <span>Request Quote</span>
+                    <ArrowRight className="h-5 w-5 shrink-0 transform group-hover:translate-x-1 transition-transform" />
+                  </span>
                 </a>
               </Button>
               <Button
                 size="lg"
-                variant="outline"
-                className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
+                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold shadow-lg group w-full"
                 asChild
               >
                 <Link href="/gift">
-                  Gifting Service
+                  <span className="inline-flex items-center justify-between gap-3 w-full">
+                    <span>Gifting Service</span>
+                    <ArrowRight className="h-5 w-5 shrink-0 transform group-hover:translate-x-1 transition-transform" />
+                  </span>
                 </Link>
               </Button>
               <Button
                 size="lg"
-                variant="outline"
-                className="bg-white/10 backdrop-blur-sm border-white/30 text-white hover:bg-white/20"
+                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold shadow-lg group w-full"
                 asChild
               >
                 <Link href="/refurbishment">
-                  Instrument Refurbishment
+                  <span className="inline-flex items-center justify-between gap-3 w-full">
+                    <span>Instrument Refurbishment</span>
+                    <ArrowRight className="h-5 w-5 shrink-0 transform group-hover:translate-x-1 transition-transform" />
+                  </span>
                 </Link>
               </Button>
             </div>
