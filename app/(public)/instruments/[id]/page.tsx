@@ -1,15 +1,130 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Instagram } from "lucide-react";
 import { Instrument } from "@/types";
-import { formatPrice } from "@/lib/utils";
+import { formatPrice, getWhatsAppNumber } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import WhatsAppButton from "@/components/public/WhatsAppButton";
+
+// Instagram renders internally at exactly 326px wide
+const IG_NATIVE_WIDTH = 326;
+// Conservative defaults — postMessage will shrink these to the real height
+const IG_NATIVE_HEIGHT_REEL = 480;
+const IG_NATIVE_HEIGHT_POST = 480;
+
+function parseInstagramUrl(
+  rawUrl: string
+): { type: "reel" | "p" | "tv"; code: string; permalink: string; embedUrl: string } | null {
+  try {
+    const parsed = new URL(rawUrl.trim());
+    const match = parsed.pathname.match(/\/(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);
+    if (!match) return null;
+    const type: "reel" | "p" | "tv" =
+      match[1] === "reels" ? "reel" : (match[1] as "reel" | "p" | "tv");
+    const code = match[2];
+    const permalink = `https://www.instagram.com/${type}/${code}/`;
+    const embedUrl = `${permalink}embed/`;
+    return { type, code, permalink, embedUrl };
+  } catch {
+    return null;
+  }
+}
+
+function InstagramEmbed({ url }: { url: string }) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const parsed = parseInstagramUrl(url);
+  const fallbackUrl = url.trim().replace(/\/?$/, "/");
+  const isReel = parsed?.type === "reel";
+
+  const [containerWidth, setContainerWidth] = useState<number>(IG_NATIVE_WIDTH);
+  const [nativeHeight, setNativeHeight] = useState<number>(
+    isReel ? IG_NATIVE_HEIGHT_REEL : IG_NATIVE_HEIGHT_POST
+  );
+
+  // Measure the available container width on every resize
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el) return;
+    const update = () => { if (el.clientWidth > 0) setContainerWidth(el.clientWidth); };
+    update();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    ro ? ro.observe(el) : window.addEventListener("resize", update);
+    return () => { ro ? ro.disconnect() : window.removeEventListener("resize", update); };
+  }, []);
+
+  // Instagram sends postMessage events with the true rendered height.
+  // We cannot compare event.source on cross-origin iframes, so just trust the origin check.
+  useEffect(() => {
+    if (!parsed?.embedUrl) return;
+    const handler = (event: MessageEvent) => {
+      if (event.origin !== "https://www.instagram.com") return;
+      try {
+        const d = typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        const h = d?.details?.height ?? d?.height;
+        if (typeof h === "number" && h > 100 && h < 1600) {
+          setNativeHeight(Math.ceil(h));
+        }
+      } catch { /* ignore non-JSON events */ }
+    };
+    window.addEventListener("message", handler);
+    return () => window.removeEventListener("message", handler);
+  }, [parsed?.embedUrl]);
+
+  // Always render iframe at IG_NATIVE_WIDTH, then scale to fill the container
+  const scale = containerWidth / IG_NATIVE_WIDTH;
+  const displayHeight = Math.round(nativeHeight * scale);
+
+  return (
+    <div className="mt-6 w-full">
+      <h2 className="text-lg font-semibold mb-3 flex items-center gap-2">
+        <Instagram className="w-5 h-5 text-pink-500" /> Product Video
+      </h2>
+      <div ref={wrapperRef} className="w-full overflow-hidden rounded-xl border border-gray-200 shadow-sm bg-white">
+        {parsed ? (
+          <div style={{ height: displayHeight, position: "relative", overflow: "hidden" }}>
+            <iframe
+              ref={iframeRef}
+              src={parsed.embedUrl}
+              title="Instagram Product Video"
+              loading="lazy"
+              scrolling="no"
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              allowFullScreen
+              className="border-0 block"
+              style={{
+                width: IG_NATIVE_WIDTH,
+                height: nativeHeight,
+                transform: `scale(${scale})`,
+                transformOrigin: "top left",
+              }}
+            />
+          </div>
+        ) : (
+          <a
+            href={fallbackUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block p-6 text-center text-sm text-gray-700 hover:text-pink-600 transition-colors"
+          >
+            Watch on Instagram ↗
+          </a>
+        )}
+      </div>
+      <p className="text-xs text-gray-500 mt-2 text-center">
+        <a href={parsed?.permalink || fallbackUrl} target="_blank" rel="noopener noreferrer"
+           className="underline hover:text-pink-500">
+          View on Instagram
+        </a>
+      </p>
+    </div>
+  );
+}
 
 export default function InstrumentDetailsPage() {
   const params = useParams();
@@ -136,7 +251,7 @@ export default function InstrumentDetailsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid md:grid-cols-2 gap-8">
           {/* Image Gallery */}
-          <div>
+          <div className="min-w-0">
             {/* Main Image */}
             <div
               className="mb-4 rounded-lg overflow-hidden bg-white aspect-square relative group"
@@ -196,11 +311,10 @@ export default function InstrumentDetailsPage() {
                         setSelectedImage(instrument.images![idx]);
                         setSelectedImageIndex(idx);
                       }}
-                      className={`w-2 h-2 rounded-full transition-all ${
-                        selectedImageIndex === idx
-                          ? "bg-primary w-6"
-                          : "bg-white/60"
-                      }`}
+                      className={`w-2 h-2 rounded-full transition-all ${selectedImageIndex === idx
+                        ? "bg-primary w-6"
+                        : "bg-white/60"
+                        }`}
                       aria-label={`View image ${idx + 1}`}
                     />
                   ))}
@@ -219,11 +333,10 @@ export default function InstrumentDetailsPage() {
                         setSelectedImage(img);
                         setSelectedImageIndex(idx);
                       }}
-                      className={`rounded-lg overflow-hidden border-2 aspect-square w-16 h-16 md:w-20 md:h-20 ${
-                        selectedImageIndex === idx
-                          ? "border-primary"
-                          : "border-border"
-                      }`}
+                      className={`rounded-lg overflow-hidden border-2 aspect-square w-16 h-16 md:w-20 md:h-20 ${selectedImageIndex === idx
+                        ? "border-primary"
+                        : "border-border"
+                        }`}
                     >
                       <img
                         src={img}
@@ -235,10 +348,15 @@ export default function InstrumentDetailsPage() {
                 </div>
               </div>
             )}
+
+            {/* Instagram Embed */}
+            {instrument.instagramLink && (
+              <InstagramEmbed url={instrument.instagramLink} />
+            )}
           </div>
 
           {/* Details */}
-          <div>
+          <div className="min-w-0">
             <div className="mb-2">
               <span className="inline-block bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">
                 {instrument.category}
@@ -258,17 +376,16 @@ export default function InstrumentDetailsPage() {
                   instrument.greaterThanPrice && instrument.greaterThanPrice > 0
                     ? instrument.greaterThanPrice
                     : instrument.rates && instrument.rates.length > 0
-                    ? instrument.rates[0].price
-                    : instrument.price || 0,
+                      ? instrument.rates[0].price
+                      : instrument.price || 0,
                   instrument.currency
                 )}
               </span>
               <span
-                className={`text-sm px-2 py-1 rounded ${
-                  instrument.available
-                    ? "bg-green-100 text-green-800"
-                    : "bg-red-100 text-red-800"
-                }`}
+                className={`text-sm px-2 py-1 rounded ${instrument.available
+                  ? "bg-green-100 text-green-800"
+                  : "bg-red-100 text-red-800"
+                  }`}
               >
                 {instrument.available ? "Available" : "Sold Out"}
               </span>
@@ -427,7 +544,7 @@ export default function InstrumentDetailsPage() {
                     : instrument.price || 0
                 }
                 currency={instrument.currency}
-                phoneNumber={instrument.whatsappNumber}
+                phoneNumber={instrument.whatsappNumber || getWhatsAppNumber()}
               />
             )}
           </div>
