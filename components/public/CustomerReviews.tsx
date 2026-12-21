@@ -351,7 +351,7 @@ export default function CustomerReviews() {
                       openModal(index);
                     }
                   }}
-                  className="snap-start shrink-0 w-[86%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex flex-col bg-white rounded-2xl border border-gray-200/90 p-6 shadow-sm hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer group text-left"
+                  className="snap-center shrink-0 w-[86%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex flex-col bg-white rounded-2xl border border-gray-200/90 p-6 shadow-sm hover:shadow-lg hover:border-primary/30 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer group text-left"
                 >
                   {/* Top Header: Reviewer Info + Google Icon */}
                   <div className="flex items-start justify-between gap-3 mb-4">
