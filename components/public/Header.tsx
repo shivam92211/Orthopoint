@@ -36,9 +36,9 @@ export default function Header() {
 
               {/* Business Registrations */}
               <div className="flex items-center gap-3 md:gap-4 lg:gap-6">
-                <span className="text-xs sm:text-sm font-medium whitespace-nowrap">GST: 27AMKPM4700B1ZF</span>
+                <Link href="/certificate/gst" className="text-xs sm:text-sm font-medium whitespace-nowrap hover:text-secondary transition-colors underline-offset-2 hover:underline">GST: 27AMKPM4700B1ZF</Link>
                 <div className="h-4 w-px bg-primary-foreground/30 hidden sm:block"></div>
-                <span className="text-xs sm:text-sm font-medium whitespace-nowrap hidden md:block">UDYAM: UDYAM-MH-33-0182710</span>
+                <Link href="/certificate/udyam" className="text-xs sm:text-sm font-medium whitespace-nowrap hidden md:block hover:text-secondary transition-colors underline-offset-2 hover:underline">UDYAM: UDYAM-MH-33-0182710</Link>
               </div>
             </div>
 
