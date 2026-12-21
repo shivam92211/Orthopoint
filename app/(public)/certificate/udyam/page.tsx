@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Download, Award } from "lucide-react";
 
@@ -37,23 +38,27 @@ export default function UdyamCertificatePage() {
             Back to Home
           </Link>
           <a
-            href="/certificate/UDYAM CERTIFICATE.pdf"
-            download="OrthoPoint_Udyam_Certificate.pdf"
+            href="/certificate/Udyam.jpg"
+            download="OrthoPoint_Udyam_Certificate.jpg"
             className="inline-flex items-center gap-2 bg-primary text-primary-foreground text-sm font-semibold px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors shadow-sm"
           >
             <Download className="h-4 w-4" />
-            Download PDF
+            Download
           </a>
         </div>
 
-        {/* PDF Embed */}
+        {/* Certificate Image */}
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-          <iframe
-            src="/certificate/UDYAM CERTIFICATE.pdf"
-            title="OrthoPoint Udyam Registration Certificate"
-            className="w-full"
-            style={{ height: "80vh", minHeight: "600px" }}
-          />
+          <div className="relative w-full" style={{ minHeight: "600px" }}>
+            <Image
+              src="/certificate/Udyam.jpg"
+              alt="OrthoPoint Udyam Registration Certificate"
+              fill
+              className="object-contain"
+              sizes="(max-width: 768px) 100vw, 896px"
+              priority
+            />
+          </div>
         </div>
 
         <p className="text-center text-xs text-gray-400 mt-4">
