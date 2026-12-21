@@ -94,6 +94,10 @@ const InstrumentSchema = new Schema<Instrument>(
       enum: ["medical-college", "pharma"],
       required: false,
     },
+    instagramLink: {
+      type: String,
+      required: false,
+    },
   },
   {
     timestamps: true,

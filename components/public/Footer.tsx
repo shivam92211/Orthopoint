@@ -163,11 +163,11 @@ export default async function Footer() {
               </li>
               <li>
                 <a
-                  href="tel:+919324275387"
+                  href="tel:+918108419746"
                   className="flex items-center gap-3 text-sm text-primary-foreground/80 hover:text-secondary transition-colors"
                 >
                   <Phone className="h-5 w-5" />
-                  +91 9324275387 / +91 9987514573
+                  +91 8108419746 / +91 9987514573
                 </a>
               </li>
               <li>

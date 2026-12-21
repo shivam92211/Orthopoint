@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Shield, Star } from "lucide-react";
+import { BookOpen, FileText, Gift, Shield, Star, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 
@@ -174,7 +174,7 @@ export default function Hero() {
                 <Link href="/catalog">
                   <span className="inline-flex items-center justify-between gap-3 w-full">
                     <span>Browse Catalogue</span>
-                    <ArrowRight className="h-5 w-5 shrink-0 transform group-hover:translate-x-1 transition-transform" />
+                    <BookOpen className="h-5 w-5 shrink-0 transform group-hover:scale-110 transition-transform" />
                   </span>
                 </Link>
               </Button>
@@ -186,7 +186,7 @@ export default function Hero() {
                 <a href="https://wa.me/918108419746?text=Hi,%20I%20would%20like%20to%20request%20a%20quote%20for%20orthopaedic%20instruments." target="_blank" rel="noopener noreferrer">
                   <span className="inline-flex items-center justify-between gap-3 w-full">
                     <span>Request Quote</span>
-                    <ArrowRight className="h-5 w-5 shrink-0 transform group-hover:translate-x-1 transition-transform" />
+                    <FileText className="h-5 w-5 shrink-0 transform group-hover:scale-110 transition-transform" />
                   </span>
                 </a>
               </Button>
@@ -198,7 +198,7 @@ export default function Hero() {
                 <Link href="/gift">
                   <span className="inline-flex items-center justify-between gap-3 w-full">
                     <span>Gifting Service</span>
-                    <ArrowRight className="h-5 w-5 shrink-0 transform group-hover:translate-x-1 transition-transform" />
+                    <Gift className="h-5 w-5 shrink-0 transform group-hover:scale-110 transition-transform" />
                   </span>
                 </Link>
               </Button>
@@ -210,7 +210,7 @@ export default function Hero() {
                 <Link href="/refurbishment">
                   <span className="inline-flex items-center justify-between gap-3 w-full">
                     <span>Instrument Refurbishment</span>
-                    <ArrowRight className="h-5 w-5 shrink-0 transform group-hover:translate-x-1 transition-transform" />
+                    <Wrench className="h-5 w-5 shrink-0 transform group-hover:scale-110 transition-transform" />
                   </span>
                 </Link>
               </Button>

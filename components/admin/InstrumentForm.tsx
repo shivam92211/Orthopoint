@@ -58,6 +58,7 @@ export default function InstrumentForm({
     featured: instrument?.featured ?? false,
     mostSold: instrument?.mostSold ?? false,
     catalogType: instrument?.catalogType || "regular",
+    instagramLink: instrument?.instagramLink || "",
     giftingAudience: instrument?.giftingAudience,
     // whatsappNumber is intentionally omitted so server-side default (env WHATSAPP_PHONE_NUMBER) is used when creating
   });
@@ -571,7 +572,16 @@ export default function InstrumentForm({
             )}
           </div>
 
-          {/* WhatsApp number removed from form — server uses WHATSAPP_PHONE_NUMBER env by default */}
+          <div>
+            <label className="block text-sm font-medium mb-2">Instagram Video Link (optional)</label>
+            <Input
+              type="url"
+              placeholder="https://www.instagram.com/reel/XXXXXXX/"
+              value={formData.instagramLink || ""}
+              onChange={(e) => setFormData({ ...formData, instagramLink: e.target.value })}
+            />
+            <p className="text-xs text-gray-500 mt-1">Paste an Instagram post or Reel URL — it will be shown as an embedded video on the product page.</p>
+          </div>
 
           <div className="flex gap-4">
             <label className="flex items-center gap-2">

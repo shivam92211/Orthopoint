@@ -29,6 +29,7 @@ export interface Instrument {
   whatsappNumber: string;
   catalogType?: "regular" | "gifting";
   giftingAudience?: "medical-college" | "pharma";
+  instagramLink?: string;
   createdAt?: Date;
   updatedAt?: Date;
 }

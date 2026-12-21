@@ -8,6 +8,7 @@ import MostSoldSlider from "@/components/public/MostSoldSlider";
 import Features from "@/components/public/Features";
 import CategoryShowcase from "@/components/public/CategoryShowcase";
 import RegularClients from "@/components/public/RegularClients";
+import CustomerReviews from "@/components/public/CustomerReviews";
 import { Instrument } from "@/types";
 
 export default function HomePage() {
@@ -122,6 +123,9 @@ export default function HomePage() {
 
       {/* Regular Clients */}
       <RegularClients />
+
+      {/* Customer Reviews */}
+      <CustomerReviews />
 
       {/* Features Section */}
       <Features />

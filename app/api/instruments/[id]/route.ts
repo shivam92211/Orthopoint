@@ -62,10 +62,10 @@ export async function PUT(
 
     const instrument = await InstrumentModel.findByIdAndUpdate(
       id,
-      updateData,
+      { $set: updateData },
       {
         new: true,
-        runValidators: true,
+        runValidators: false,
       }
     );
 
